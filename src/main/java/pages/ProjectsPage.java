@@ -11,6 +11,9 @@ import static com.codeborne.selenide.Selenide.*;
 @Log4j2
 public class ProjectsPage {
 
+    private final String PROJECTS_NAME = "a[href^='/project/']";
+    private final String SET_PROJECTS_NAME = "#project-name";
+    private final String SET_PROJECTS_CODE = "#project-code";
 
     public ProjectsPage openProjectsPage() {
         log.info("Open projects page");
@@ -20,24 +23,22 @@ public class ProjectsPage {
 
     public ProjectsPage isPageOpened() {
         log.info("Check that page is opened");
-        $(byText(Elements.PROJECTS_MESSAGE)).shouldBe(visible);
+        $(byText(PROJECTS_NAME)).shouldBe(visible);
         return this;
     }
 
     public ProjectsPage isPageOpenedWithProjects() {
         log.info("Check that page is opened with projects");
-        $("a[href^='/project/']").shouldBe(visible);
+        $(PROJECTS_NAME).shouldBe(visible);
         return this;
     }
 
     public ProjectsPage createProject(String projectName) {
         log.info("Create project");
-        $(byText("Create new project")).click();
-        $("#project-name").setValue(projectName);
-        $("#project-code").setValue(projectName);
-        $(byText("Create project")).click();
-        //$("h2").shouldBe(visible).shouldHave(text(projectName));
-        //open("/projects");
+        $(byText(Elements.PROJECTS_CREATE)).click();
+        $(SET_PROJECTS_NAME).setValue(projectName);
+        $(SET_PROJECTS_CODE).setValue(projectName);
+        $(byText(Elements.SET_PROJECTS_CREATE)).click();
         return this;
     }
 

@@ -15,6 +15,4 @@ public class ProjectTest extends BaseTest {
                 "Project 'TMS01' should be visible in the list");
         projectStep.deleteProject("TMS01");
     }
-
-
 }
