@@ -1,0 +1,14 @@
+{
+  "name": "test",
+  "description": "test",
+  "private": true,
+  "owner": "test",
+  "skill": [
+    "test",
+    "Java"
+  ],
+  "address": {
+    "city": "test",
+    "street": "test"
+  }
+}
